@@ -1,0 +1,56 @@
+\section{The manuscript argument in outline}
+\label{sec:overview}
+
+\classical Let $M=\MT(A)$, and write $D$ for connected algebraic monodromy
+at $2$. Absolute Hodge cycles give $D\subseteq M_{\Q_2}$. The two
+connected centers agree, and Faltings' semisimplicity and isogeny
+theorems give reductivity and equality of the commutants. Equality of
+commutants alone is too weak. For example, the irreducible symmetric
+cube action of $\mathrm{SL}_2$ on a four-dimensional symplectic space
+has scalar commutant, as does the full symplectic group.
+\citep{deligne-hodge,faltings,commelin}
+\mtsrc{\S 1, p.~1}
+\mtsrc{\S 2, equation (2.1), pp.~3--4}
+
+\paper The manuscript adds two ingredients. First a rationality
+theorem for the span of a Galois orbit, applied to all the columns of
+the conjugation action at once, descends $D$ to a subgroup $R$ of $M$
+over $\Q$. Next a normalizer criterion applies to each almost
+$\Q$-simple factor $H$ of $R^{\mathrm{der}}$. If the dyadic group
+normalizes $H_{\Q_2}$, then the Mumford--Tate group normalizes $H$.
+This makes $\Lie(D^{\mathrm{der}})$ an ideal of
+$\Lie(M_{\Q_2}^{\mathrm{der}})$. A complementary ideal would centralize $D$
+and hence $M_{\Q_2}$ by the commutant equality, so it vanishes.
+The common connected center then gives equality at $2$ and
+Larsen--Pink gives equality at every prime.
+\mtsrc{\S 1.2, p.~2}
+\mtsrc{\S 2.3 and Proposition 3.1, p.~5}
+\citep[Theorem 4.3]{larsen-pink}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/manuscript-dependencies}
+\caption{\interpretation Dependencies for the manuscript's group equality.
+The common connected center and commutant enter both the descent and
+the step from normality to equality.
+\mtsrc{\S 1.2, p.~2}
+\monosrc{\S 1.1, p.~3}}
+\label{fig:paper-route}
+\end{figure}
+
+\interpretation The period-relation theorem and the orbit-span estimate
+have different jobs. The manuscript uses the orbit-span estimate for
+descent and the normalizer criterion for equality. The period-relation
+theorem from the same companion supplies a consequence once equality
+is available. If $P_A$ is the full de Rham-to-Betti period matrix, its
+algebraic locus over $\Qbar$ contains the translate of the rational
+dyadic group by $P_A$. With Theorem 1.1 that lower bound becomes
+$\dim\MT(A)$, which meets Deligne's upper bound.
+The Lean framework uses genericity of the period matrix directly in
+to prove the inclusion of connected monodromy in the Mumford--Tate
+group, as detailed in
+Section~\ref{sec:lean}.
+\mtsrc{\S 2.1, p.~4}
+\monosrc{\S 7, Theorem 7.3, p.~41}
+\mtsrc{\S 6.1, p.~16}
+\citep{openai-lean}

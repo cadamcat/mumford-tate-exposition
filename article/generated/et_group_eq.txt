@@ -1,0 +1,2 @@
+lemma etGroup_eq (hx : geo ⊥ X) (ℓ) :
+    X.etGroup ℓ = X.group

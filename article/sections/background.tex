@@ -1,0 +1,120 @@
+\section{The classical comparison}
+\label{sec:background}
+
+\subsection{The Hodge structure and its group}
+
+\classical For an abelian variety $A$ of dimension $g$ over a subfield
+of $\C$, the complex Lie group $A(\C)$ is a torus $\C^g/\Lambda$,
+with $\Lambda=H_1(A(\C),\Z)$ a lattice of rank $2g$. Write
+$W=\Lambda\otimes_\Z\Q$ and $U=W^\vee$. The complex geometry gives
+\[
+ U_\C=H^{1,0}\oplus H^{0,1},
+ \qquad H^{0,1}=\overline{H^{1,0}}.
+\]
+Here $H^{1,0}$ is the space of holomorphic one-forms.
+More generally, a rational Hodge structure of weight $w$ on $V$
+decomposes its complexification $V_\C$ into spaces $H^{p,q}$ with
+$p+q=w$ and conjugation interchanging $p$ and $q$. Equivalently, it is described by a real
+algebraic homomorphism from the Deligne torus. The characters on
+$H^{p,q}$ may be written $z^{-p}\bar z^{-q}$, where an inverse
+parametrization inverts both characters and gives the same torus
+image. The homology $W$ has the dual Hodge structure of weight
+$-1$. \citep{deligne-hodge}
+
+\classical The Mumford--Tate group of $W$ is the smallest algebraic
+$\Q$-subgroup of $\GL(W)$ containing the Hodge action after extension
+to $\R$. The torus is connected, giving connectedness of this
+rational subgroup. Polarizability of $W$ gives reductivity.
+A rational polarization gives a nondegenerate alternating form $\psi$
+on $W$ with values in a Tate line, so the group is contained in
+$\GSp(W,\psi)$. The Tate character records the multiplier on the
+form. The restriction of the Hodge map to $|z|=1$ is the Hodge
+circle. The real scalar part records the weight.
+Rational Hodge tensors in constructions from $W$, its dual, and
+Tate lines are exactly the invariants of the Mumford--Tate group.
+\citep{deligne-hodge,deligne-milne}
+
+\subsection{The Galois group of a realization}
+
+\classical Over a number field $K\subset\C$, all the torsion points of
+$A$ are algebraic. With a fixed embedding $\bar K\subset\C$, the
+analytic torus identifies
+\[
+ A[\ell^n](\bar K)=A[\ell^n](\C)\simeq \ell^{-n}\Lambda/\Lambda
+     \simeq \Lambda/\ell^n\Lambda .
+\]
+The isomorphisms are compatible with multiplication by $\ell$ on
+the torsion tower and reduction on the lattice. They give a common
+$\Ql$-space for Betti homology and the rational Tate module. On
+cohomology the corresponding Betti--étale comparison identifies
+$U\otimes_\Q\Ql$ with $H^1_{\text{ét}}(A_{\bar K},\Ql)$,
+the dual of the rational Tate module. This comparison transports
+Galois operators into Betti coordinates. The separate comparison
+with algebraic de Rham cohomology over $\C$ gives the period matrix,
+whose entries in de Rham-to-Betti coordinates are integrals over
+Betti cycles. \citep{deligne-hodge,serre-book}
+\monosrc{\S 1, p.~1}
+
+\classical The algebraic monodromy group is the Zariski closure of the
+image of the continuous Galois representation. Thus its defining
+ideal records the polynomial relations satisfied by every image
+matrix. Replacing $K$ by a finite extension gives a subgroup of
+finite index in the Galois image, so the old closure is a finite
+union of cosets of the new one. The two identity components
+coincide. A finite extension suffices to make the closure connected
+at a fixed prime. The polarization on the Galois side likewise
+gives a similitude group, with cyclotomic multiplier when the
+polarization is defined over the ground field. Bogomolov proved
+openness of the compact $\ell$-adic image in its algebraic envelope
+on $\Ql$-points, connecting the algebraic group equality to the
+dimension and Lie algebra of the actual Galois image.
+\citep{serre-book,bogomolov,cadoret-moonen}
+
+\subsection{What was known and what equality explains}
+
+\classical In 1966 Mumford formulated a question about the trace-zero
+part of the Galois Lie algebra and credited Tate. The modern
+formulation compares connected algebraic groups and includes the
+weight scalars. Deligne's absoluteness theorem for Hodge classes of
+abelian varieties implies that connected monodromy fixes the Hodge
+tensors, giving the inclusion in the Mumford--Tate group. To use
+Faltings' isogeny theorem on connected monodromy, first pass to a
+finite extension where the full closure is connected and all geometric
+endomorphisms are defined. The theorem then identifies the commutant
+with the geometric endomorphism algebra tensored with $\Ql$.
+Both connected monodromy and the geometric endomorphism algebra
+are invariant under finite extension, so the identification holds
+over the original field. This is also the commutant on the Hodge side.
+Faltings' semisimplicity theorem gives reductivity of connected
+monodromy. \citep[p.~347 and \S 4]{mumford-families}
+\citep[Theorem 2.11]{deligne-hodge}
+\citep[\S 5]{faltings}
+\mtsrc{\S 2, equation (2.1), pp.~3--4}
+
+\classical For CM abelian varieties the Mumford--Tate group is a
+torus and comparison comes from complex multiplication theory
+as in Pohlmann and Yu. For elliptic curves without CM, Serre's
+open image theorem gives full algebraic monodromy in $\GL_2$.
+In this case the Mumford--Tate group is also $\GL_2$. Pink used
+the restrictions on monodromy cocharacters to obtain equality
+when the geometric endomorphism ring is $\Z$ and the dimension
+avoids an explicit exceptional set. Larsen--Pink proved that
+equality at one prime implies equality at every prime.
+The conjecture is known for all abelian varieties of dimension at most three.
+Mumford's examples in dimension four with endomorphism ring $\Z$
+and smaller Mumford--Tate group show why the commutant is insufficient
+in general.
+\citep{pohlmann,yu,serre-elliptic,pink,moonen,mumford-shimura}
+\citep[Theorem 4.3]{larsen-pink}
+
+\paper Theorem 1.1 makes the two tensor-invariant descriptions
+agree after scalar extension. On powers of $A$ this identifies the
+space of potential Tate classes with the $\Ql$-span of rational
+Hodge classes under comparison. Algebraicity of those classes
+remains the separate subject of the Hodge and Tate conjectures.
+The manuscript also derives integral and adelic consequences using
+Cadoret--Moonen, and extends the equality to finite sums of
+$1$-motives over finitely generated subfields of $\C$.
+\mtsrc{\S 6.1, p.~16}
+\mtsrc{\S 6.3, Corollary 6.1, p.~19}
+\citep{cadoret-moonen}

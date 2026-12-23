@@ -1,0 +1,245 @@
+\section{The proof in Lean}
+\label{sec:lean}
+
+\subsection{The realization-system argument}
+
+\checked A realization system starts with a complex comparison matrix
+$P$ from Betti to de Rham coordinates. Its operators are the Hodge
+action, the Galois action at each prime, and the ratios $P^{-1}P_{p,\iota}$
+with the $p$-adic comparison matrices viewed in $\C$. The ratios are
+operators on the Betti space. They belong to the system group $G$,
+whereas the comparison matrices belong to the right torsor $PG$.
+The group is generated over $\Q$ by the operators and the jumps
+$P^{-1}\sigma(P)$ for automorphisms of $\C$ fixing the ground field.
+\citep{openai-lean}
+
+\checked The framework's comparison applies to a class of geometric
+systems. The predicate \code{M.Measures} presents a sufficiently
+large Tate twist of a target over $\Q$ as a subquotient of a
+geometric system with a compatible integral Galois action and models
+at finite levels. This puts the period matrix and torsion labels on
+the same objects. For these models \code{L.Arch.Claim} rules out a
+sequence that starts with good jet interpolation on a family of labels
+and, through sufficiently frequent Galois transports of the labels,
+ends in samples admitting a cheap cover. The theorem includes bounds
+on height, approximation and the sizes of the sets of conjugates.
+The \code{PackingPrinciple} supplies compatible finite matrix
+tests. The initial interpolation certifies that a test survives a cost
+threshold, while the terminal cover and transport estimates would
+force it below that threshold. \citep{openai-lean}
+
+\checked The assembly uses that obstruction for the common
+étale group (\code{E.CommonTheorem}) and relations in the kernel of
+comparison (\code{D.Claim}). The proof of \code{B.Fixed} uses a
+version of the packing obstruction for families to compare period
+images of fixed vectors. For \code{F.Theorem}, a related two-step
+obstruction handles geometric Frobenius and gives the trace agreement
+used in the finiteness argument. These inputs, together with the
+geometric Hodge facts in \code{G.CoreHodge.assembled}, supply the core
+group comparison. The top-level \code{G.ComparisonTheorem.assembled}
+combines geometric applicability with that comparison and the
+native-coefficient results. \citep{openai-lean}
+
+\checked Over $\Q$, the core first proves \code{etGroup\_eq}. Put
+$G=X.\mathrm{group}$ and $G_\ell(X)=X.\mathrm{etGroup}\,\ell$ in
+complex Betti coordinates. The common-monodromy input transports
+invariance of a rational vector from one prime to every prime.
+Fixed-vector comparison identifies its complex and $p$-adic period
+images. Crystalline purity puts it in $W_0$, the weight filtration
+step for weights at most zero. Filtered comparison puts it in
+$\Fil^0$. A rational vector in both is fixed by the Hodge torus.
+It is also fixed by the comparison ratios and jumps because its
+comparison images agree and its de Rham image is rational.
+\citep{openai-lean}
+
+\checked Chevalley's theorem cuts out the étale closure as a line
+stabilizer in a tensor construction. On the system with a Tate
+summand, the character input makes the square of this line trivial
+after a Tate twist. Thus the étale closure of that system is a
+rational vector stabilizer. The invariant-vector argument shows
+that the full system group fixes this vector as well. Projecting
+back from the Tate summand gives $G_\ell(X)=G$ for every prime.
+The Hodge torus generates $\MT(X)$ over $\Q$, so
+\code{IsMHS.mt\_le\_zIdentityComponent} places it in $G^\circ$.
+Together these facts give $\MT(X)\subseteq G_\ell(X)^\circ$
+at every prime. Artin systems attached to finite extensions control
+the component groups and allow the arithmetic comparison to pass
+to systems over number fields by subquotient descent.
+\citep{openai-lean}
+
+\checked For the other inclusion, \code{generic\_of\_kernel} applies the
+kernel lemma on tensor constructions to propagate polynomial equations
+from $P$ to $P\rho_2(\sigma)$. Then $G_2(X)=G$ extends them to the
+entire right torsor $PG$. Over $\Q$, the image of $\Fil^0$ in de Rham
+coordinates is defined over $\Q$. For a rational Hodge vector $v$,
+the condition $Pv\in P\Fil^0$ therefore persists as $Pgv\in P\Fil^0$
+for $g\in G$. Its orbit span lies in $\Fil^0$ and in $W_0$, which is a
+system subobject. Rational basis vectors of the orbit span are Hodge
+vectors, so the Hodge action on that subobject is trivial.
+\citep{openai-lean}
+
+\checked This subobject has pure weight zero. At good primes its
+Frobenius traces are rational and have all finite-place norms at most
+one by integrality and compactness of the étale action. Weight-zero
+purity bounds their archimedean absolute values by the dimension.
+The traces lie in a finite set of integers. Frobenius density and
+reductivity from polarization then give a finite group for the
+subobject. Hence the image of $G^\circ$ in this group is trivial
+and $G^\circ$ fixes $v$, as proved by \code{fixed\_idc}. Applying this
+to a vector whose stabilizer cuts out the Mumford--Tate group gives
+$G^\circ\subseteq\MT(X)$, or equivalently
+$G_\ell(X)^\circ\subseteq\MT(X)$. The equality \code{mt\_eq} over $\Q$
+passes to systems over number fields by the base change and
+subquotient argument in \code{comparisonAll}.
+\citep{openai-lean}
+
+\subsection{From degree-one cohomology to the standard objects}
+
+\checked The comparison theorem acts on the geometric system's
+$H^1_{\text{ét}}$, while the standard statement uses the dual rational
+Tate module. The division torsors identify these representations,
+and projectivity gives the pure weight-one Hodge realization.
+The bridge starts with the underlying smooth, finite-type scheme as
+a single cohomology cell. The declaration
+\code{abelianH1\_geometric} gets finite frames for degree one from
+the applicability package. A frame supplies a rational Betti basis
+and an algebraic de Rham basis. Its geometric system has an étale slot
+described by pullback on cohomology of the geometric fiber. To
+compare this slot with the specified Galois action in the standard
+statement, the bridge proves equivariance of the degree-one
+comparison on the Tate dual. \citep{openai-lean,bridge}
+
+\checked The Tate module is the inverse limit of torsion points of
+the geometric fiber, with transitions given by multiplication by
+$\ell$. The definition \code{tateAction} acts on points over the
+algebraic closure, respects the torsion levels, and extends the
+integral action to $\Ql$. At finite level the multiplication cover
+$[\ell^m]\colon A_{\bar K}\to A_{\bar K}$ is a finite étale torsor under
+$A[\ell^m](\bar K)$. A character to $\Z/\ell^m$ gives a degree-one étale
+class by sending the difference of two lifts to its character value.
+The declaration \code{divisionTorsorH1} identifies all characters
+with $H^1_{\text{ét}}(A_{\bar K},\Z/\ell^m)$.
+The proof uses the Čech description of the kernel of restriction
+to the cover and the fact that multiplication by $\ell^m$ pulls
+degree-one classes with these coefficients to zero. The latter is
+proved via the finite-coefficient comparison with singular
+cohomology. \citep{bridge}
+
+\checked The declaration \code{existsUnique\_reducedCharacter} shows
+that coefficient reduction of a character at level $m+1$ factors
+through the transition $[\ell]$ to level $m$. The declaration
+\code{divisionTorsorH1\_reduction} identifies this operation with
+reduction on cohomology. Thus compatible étale classes can be
+evaluated on compatible division points to get residues of a
+single $\Zl$-valued functional. The equivalence
+\code{integralDivisionDual} is proved using surjectivity of
+evaluation at finite torsion levels and reconstruction from the
+reductions of an integral functional. Scalar extension gives
+\code{rationalDivisionDual}. Together with the geometric-fiber
+identification and \code{bettiEtale}, it gives the composite
+\[
+ H^1(A(\C),\Q)\otimes_\Q\Ql
+ \xrightarrow{\ \text{Betti--étale}\ }
+ H^1_{\text{ét}}(A_{\bar K},\Ql)
+ \xrightarrow{\ \mathrm{division\ pairing}\ }
+ (V_\ell A)^\vee .
+\]
+The composite is \code{comparison} in the bridge.
+\citep{bridge}
+
+\checked The Tate-side comparison must transport the action with
+the correct inverse. The finite-level torsor construction is natural
+under base automorphisms, and the pairing on the limit is adjoint to
+transport of division points along the inverse. The declaration
+\code{etaleTateDual\_geomAlong} identifies geometric pullback on the
+étale slot with $f\mapsto f\circ\rho_\ell(\sigma^{-1})$ on the Tate
+dual. The declaration \code{galoisMatrix\_eq\_rhoAdic} then compares
+the matrices of the two actions in the transported basis, over
+$\Ql$ itself. This is the equivariance needed to apply the
+framework's native monodromy result to the ideal in the statement.
+\citep{bridge}
+
+\subsection{Identifying both ideals}
+
+\checked For the Hodge side, \code{abelianScheme\_isProjective} uses an ample
+line bundle over the field to obtain a projective presentation and
+transport it to the framework's definition of projectivity.
+Smoothness and projectivity yield purity of degree-one cohomology
+of weight one. Thus \code{hodgeMorphism\_eq\_slot} identifies the
+explicit weight-one Hodge morphism with the Hodge operator of the
+framed system. Taking the rational subgroup generated by its image
+and its equations gives \code{mumfordTateIdeal\_eq}.
+\citep{bridge}
+
+\checked On the monodromy side, \code{NativeResults} identifies
+polynomials over $\Ql$ vanishing on the adic slot with the ideal
+obtained from the rational system group by base change. Using
+the matrix equality, \code{monodromyIdeal\_eq\_of\_rhoAdic} gives
+this equality for the explicit Galois action. The component lemma
+\code{identityComponentIdeal\_model} separates the algebraic
+identity component from its complement by comaximal ideals.
+The identity component is irreducible, so its ideal is prime.
+The comaximal decomposition and the prime ideal through the
+identity identify the relevant connected component in the
+spectrum of the ideal over the native field.
+\citep{openai-lean,bridge}
+
+\begin{sloppypar}
+\checked The bridge assembles these identifications in
+\code{mumfordTateConjecture\_of\_comparison}. It chooses the frame,
+rewrites the native monodromy ideal, takes the identity component,
+and rewrites that component using
+\code{mt\_eq} and \code{mumfordTateIdeal\_eq}. The geometric bridge
+supplies projectivity and the Galois matrix comparison.
+The final theorem instantiates this argument with
+\code{G.ComparisonTheorem.assembled}, \code{ArtinKit.assembled}
+for comparison and \code{Geo.Mixed.assembled} for the Hodge
+realization. Its statement is a closed proposition.
+\citep{bridge,openai-lean}
+\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{.28\linewidth}Y Y@{}}
+\toprule
+Manuscript step & Lean declarations & Mathematical role \\
+\midrule
+Geometric realizations in Betti coordinates &
+\code{ActualCell}, \code{abelianH1\_geometric},
+\code{comparison} &
+Place one variety's realizations in a common frame. \\
+Dyadic orbit-span descent &
+\code{E.CommonTheorem.assembled} &
+Obtain rational algebraic monodromy. The Lean input
+compares the groups at all primes. \\
+Hecke normalizer, then equality at every prime &
+\code{etGroup\_eq}, \code{mt\_le\_zIdentityComponent} &
+Establish $\MT\subseteq G_\ell^\circ$. Lean uses invariance
+and the inclusion in the system group's identity component. \\
+Deligne's absolute Hodge cycles &
+\code{fixed\_idc}, reverse inclusion in \code{mt\_eq} &
+Establish $G_\ell^\circ\subseteq\MT$. Lean uses period
+genericity and finiteness for trivial Hodge action. \\
+Period orbit bound and transcendence degree &
+\code{generic\_of\_kernel}, \code{TorsorComparison},
+\code{Relations} &
+Make period equations persist along the orbit.
+Lean uses genericity in the group proof and obtains further
+torsor and equation conclusions. \\
+Equality in $\GL(W_{\Ql})$ &
+\code{NativeResults}, \code{identityComponentIdeal\_model},
+\code{mumfordTateConjecture} &
+Return the group equality over $\Ql$ in standard terms,
+in the dual convention. \\
+\bottomrule
+\end{tabularx}
+\caption{\interpretation Correspondence by mathematical role.
+The Hecke step and Lean's passage from étale-invariant vectors to system
+invariants give the same direction of inclusion. The period-genericity
+argument in Lean gives the direction supplied by Deligne in the manuscript.
+\mtsrc{\S\S 2--3, pp.~4--5}
+\monosrc{\S 7, Theorem 7.3, p.~41}
+\citep{openai-lean,bridge}}
+\label{tab:proof-map}
+\end{table}

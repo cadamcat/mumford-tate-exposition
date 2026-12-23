@@ -1,0 +1,1 @@
+theorem mumfordTateConjecture : @MumfordTateConjecture ArtinKit.assembled

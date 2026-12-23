@@ -1,0 +1,6 @@
+def MumfordTateConjecture : Prop :=
+  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (g : ℕ)
+    (A : AbelianScheme g (Sp K)) (ℓ : Nat.Primes),
+    ∃ (d : ℕ) (b : Basis (Fin d) ℚ (Betti A)),
+      identityComponentIdeal (monodromyIdeal A b ℓ) =
+        Ideal.map (MvPolynomial.map (algebraMap ℚ ℚ_[ℓ])) (mumfordTateIdeal A b)

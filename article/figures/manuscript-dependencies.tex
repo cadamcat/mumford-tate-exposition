@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  box/.style={draw=inkblue!60,fill=inkblue!5,rounded corners=2pt,
+    minimum width=45mm, minimum height=13mm,inner xsep=3pt,font=\small},
+  edge/.style={-{Stealth[length=2mm]},draw=inkblue!75,semithick}
+]
+\node[box] (atg) at (-49mm,0)
+  {\shortstack{Arithmetic tensor geometry\\Tensor approximation costs}};
+\node[box] (adelic) at (0,0)
+  {\shortstack{Adelic comparison\\Transport of filtrations}};
+\node[box] (mono) at (49mm,0)
+  {\shortstack{Orbit estimate\\Rational dyadic span}};
+\node[box] (descent) at (49mm,-20mm)
+  {\shortstack{Conjugation span\\Descent of monodromy}};
+\node[box] (normalizer) at (-49mm,-20mm)
+  {\shortstack{Hecke-point interpolation\\Normalizer criterion}};
+\node[box] (two) at (0,-20mm)
+  {\shortstack{Common commutant\\Equality at $2$}};
+\node[box] (all) at (0,-40mm)
+  {\shortstack{Larsen--Pink\\Equality at every prime}};
+\draw[edge] (atg) -- (adelic);
+\draw[edge] (adelic) -- (mono);
+\draw[edge] (mono) -- (descent);
+\draw[edge] (descent) -- (two);
+\draw[edge] (normalizer) -- (two);
+\draw[edge] (two) -- (all);
+\end{tikzpicture}

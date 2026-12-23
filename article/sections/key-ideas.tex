@@ -1,0 +1,246 @@
+\section{From arithmetic filtrations to connected monodromy}
+\label{sec:key-ideas}
+
+\subsection{Transporting filtration measurements}
+
+\paper In arithmetic tensor geometry, a tensor factor is assigned a
+point of an auxiliary Euclidean plane. Sharing an index with $d$
+possible values among the points in $I$ costs $\Delta(I)\log_2 d$,
+where $\Delta(I)$ is half the perimeter of the convex hull, interpreted
+as length for a segment. A shared bit at the vertices of a unit
+equilateral triangle costs $3/2$, and a shared bit at two vertices
+costs $1$. A two-point share is a wire. For $n$ copies of a fixed
+product of shared indices $Y$, Corollary 1.2 treats approximants that
+sum $2^{o(n)}$ wire products after applying separate linear maps at
+the points to each product. Some product must have cost at least
+$n w(Y)-o(n)$, where $w(Y)$ is the total cost of $Y$. The bound permits
+both an error small relative to $Y^{\otimes n}$ in Euclidean norm
+and an error divisible by $2^{q_n}$, with dyadic denominator exponent
+$b_n=o(q_n)$ for the approximant.
+\ATG{\S\S 1.1--1.2, Theorem 1.1 and Corollary 1.2, pp.~1--3}
+
+\paper A field trace combines contributions from different embeddings
+into a single tensor. One chooses a multiplier so that the trace
+is highly divisible by a power of two, preserves the desired
+contribution at a chosen embedding, and controls the others.
+Approximating those contributions leaves a small archimedean
+remainder alongside the highly divisible term. The adelic paper uses
+a related two-error comparison in its height estimate. In place of
+the determinant in the scalar product formula, Theorem A.1 uses a
+geometric tensor value $H(T)$ and local functionals $P_{v,\lambda}$.
+For nonzero $T$ over a totally imaginary number field the local gap
+\[
+  H(T)+\lambda\log F_v(T)-P_{v,\lambda}(T)
+\]
+is nonnegative, where $F_v$ is the local coefficient norm. The weighted
+sum of the expected gaps is at most $\lambda$ times the logarithmic
+height. For two factors at unit distance $H$ is logarithmic rank.
+\ATG{\S 1.3, p.~4}
+\adelicsrc{\S A, Theorem A.1, pp.~6--7}
+\adelicsrc{\S A3, Lemma A.6, p.~12}
+\adelicsrc{\S\S A6--A7, pp.~19--20}
+
+\paper The difficulty for Hodge theory is to compare complex
+filtrations using arithmetic identifications of finite lattice
+quotients. The adelic paper encodes filtration steps on a band of
+binary digits of lattice coordinates. For a single flag, an adapted
+basis change $e\mapsto e+f$ moves a vector down $p-q$ steps when
+$e$ has index $p$ and $f$ has index $q<p$. Its squared displacement
+is $2(p-q)$ in the single-flag model. At the arithmetic level the
+paper measures changes of presentation by tensors and recovers
+displacements from log-volume comparisons. The height bound makes
+large local deviations rare, so the comparisons can hold together
+for a whole list of tests. In Theorem H.1 one pair of embeddings,
+with a choice of phase, grid and auxiliary data on each side, serves
+the list at each scale $k$. The normalized squared displacements
+agree in the limit along a fixed nonprincipal ultrafilter.
+\adelicsrc{Introduction, p.~2}
+\adelicsrc{\S H1, Theorem H.1, p.~182}
+
+\paper The monodromy manuscript's Theorem 5.5 compares finite lists
+of lattice measurements for transverse filtrations, allowing a
+second flag such as vanishing order alongside the geometric data.
+Theorem 6.1 requires its Hodge case on a Tate twist of the dual.
+For a fixed integral Betti vector $e$ and arithmetic image $\Gamma$
+after the prescribed field enlargement, it yields
+\[
+  S_2=\operatorname{span}_{\Q_2}(\Gamma e)
+      =B_e\otimes_{\Q}\Q_2
+\]
+for a rational subspace $B_e$. It also bounds the index of the
+integral orbit module in $S_2\cap(\Lambda\otimes_\Z\Z_2)$, its
+saturation in the completed Betti lattice. For example, an elementary
+divisor $2^a$ in an orbit direction leaves only
+$2^{\max(m-a,0)}$ values in that coordinate modulo $2^m$. A direction
+can disappear at that depth while still belonging to the rational span.
+\monosrc{\S 5.3, Theorem 5.5, p.~34}
+\monosrc{\S 6, Theorem 6.1, pp.~34--35}
+
+\paper The proof detects the missing digits by taking the finite
+annihilator of the orbit on the dual lattice. It seeks a small
+rational subspace $D$ that contains this annihilator after losing
+few digits, and chooses $D$ so that small nonzero rows on it fail
+to annihilate the remaining subgroup. For the stability test in
+Lemma 6.2 it compares two packets of embeddings, with a torsion
+subgroup $R$ in $D$ and its putative translate $gR$. A quotient
+by the common stable subgroup of the annihilator gives the test.
+In the original packet the surviving labels are separated from
+each other enough to be read. In the translated packet a coordinate
+functional vanishing on $D$ would force the same test to read a
+band that the Hodge state leaves unread. The Hodge comparison
+equates the two tests and rules out failure of stability. The stable
+rational $D$ then lies in the true annihilator. Counting the free
+coordinates and missing digits in Smith normal form yields equality
+of dimensions and bounds the index.
+\monosrc{\S 6, proof of Theorem 6.1, pp.~35--36}
+\monosrc{\S 6, proof of Lemma 6.2, pp.~36--38}
+
+\subsection{Descent from simultaneous conjugation}
+
+\paper Take $W=H_1(A(\C),\Q)$, $E=\End_\Q(W)$ and $r=\dim E$.
+Use $E^{\oplus r}$ with simultaneous conjugation. A tuple of all
+matrix units in an integral Betti basis is the identity operator
+on $E$ when read column by column. Its translate by $g$ records
+the entire operator $c_g\colon u\mapsto gug^{-1}$. Using all $r$
+copies in one tuple is what forces the same $g$ to act on every
+column. Put $U=E^{\oplus r}$. Trace duality identifies $E^\vee$ with
+$E$, and the polarization identifies $W$ with $W^\vee(1)$.
+Thus $U^\vee(-1)$ is a direct sum of $r$ copies of
+$H^1(A)^{\otimes 2}$, which can be presented compatibly in the
+three realizations.
+The manuscript embeds $H^1(A)$ into the first cohomology of a smooth
+complete intersection curve, removes one point without changing
+$H^1$, and uses Künneth to realize the tensor square in the second
+cohomology of a smooth affine surface. Integral lattices are
+handled by saturation and a fixed lattice comparison.
+\mtsrc{\S 2.1, p.~4}
+
+\paper The resulting rational span $S\subseteq\End(E)$ satisfies
+$S_{\Q_2}=\operatorname{span}_{\Q_2}\{c_g:g\in\Gamma\}$.
+It is a unital algebra by $c_gc_h=c_{gh}$ and faithful scalar
+extension. Every invertible $c_g$ in $S$ has inverse in $S$ by
+Cayley--Hamilton, since its characteristic polynomial has nonzero
+constant term. Hence the condition $c_g\in S$ defines a closed
+subgroup of $M$. Write $R$ for its identity component. Connectedness
+and density give $D\subseteq R_{\Q_2}$.
+For $\mathfrak d'=\Lie(D^{\mathrm{der}})$ every $c_g$ preserves
+$\mathfrak d'$, hence so does the span. For $u\in\Lie(R_{\Q_2})$,
+differentiating gives a derivation $[u,-]$ on $\mathfrak d'$. As
+$\mathfrak d'$ is semisimple it is inner, given by some
+$v\in\mathfrak d'$. Then $u-v$ centralizes $\mathfrak d'$ and the
+common connected center, so it centralizes $D$ and, by Faltings'
+commutant equality, $M_{\Q_2}$. As an element of $\Lie(M_{\Q_2})$
+it belongs to the Lie algebra of the common center. This proves
+$\Lie(R_{\Q_2})=\Lie(D)$ and therefore $R_{\Q_2}=D$.
+\mtsrc{\S\S 2.1--2.2, pp.~4--5}
+
+\subsection{The Hecke-point normalizer criterion}
+
+\paper Proposition 3.1 concerns a connected almost $\Q$-simple
+semisimple subgroup $H$ of the symplectic group of a polarized $W$.
+When connected monodromy $G_\ell^\circ$ normalizes $H_{\Ql}$,
+it concludes that $M$ normalizes $H$. If $M$ fails to normalize $H$,
+the proof finds Hecke points separated enough in their Hodge
+data to prescribe jets independently. Galois normalization
+also sends many conjugates into a common marked chart, where
+their jets are approximated by a space of much smaller dimension.
+A nonzero interpolation determinant then becomes too small for
+the product formula. The proof takes a tensor $\tau$ with stabilizer $H$ in the
+symplectic group. At a Siegel point $z$, let $Z_z$ be the infinitesimal
+Hodge-circle operator. The map $\Psi(z)=Z_z\tau$ varies along the real
+$H$-orbit if $M$ fails to normalize $H$. A zero derivative along that
+orbit would give $[\Lie(H_\R),Z_z]\tau=0$, so $Z_z$ would normalize
+$\Lie(H_\R)$. The circle and weight scalars then lie in the rational
+normalizer after real extension, forcing $M$ into it.
+Using strong approximation and a short-word estimate in the isotropic
+case, the manuscript obtains $m$ marked Hecke points whose tensor
+values are separated at scale $1/m$ and whose isogeny exponents are
+bounded by $k=O((\log m)^C)$ for a fixed constant $C$.
+\mtsrc{\S 3, Proposition 3.1, p.~5}
+\mtsrc{\S\S 3.2--3.3, pp.~7--8}
+
+\paper At level $\ell^n$, with $n$ a sufficiently large multiple of
+$\log m$, the manuscript bounds the sum of the multiplicities of
+every projective curve through these centers by a uniform constant
+times its degree for the pullback $L_n$ of a power of the Hodge line.
+The separated $\Psi$-values allow disjoint cutoffs in the tensor
+representation space. Their derivatives are controlled by the Levi
+form of $f=\log\|\tau\|_z$. On a truncated region, two lifts over
+the same level point give bounded integral tensors congruent
+modulo $\ell^n$. A nonzero difference would have norm at least
+$c\ell^n e^{-C\beta n}$ for a fixed small truncation parameter $\beta$.
+Thus those lifts determine the same tensor and the same sheet
+modulo its stabilizer. This lets a cutoff of $f$ descend on the
+truncated region. The cutoff has exponentially small negative
+curvature, and integration by parts controls the contribution
+from the boundary cutoff. This yields an $O(e^{-cn}\deg_{L_n}C')$
+bound for the integral of the Levi form on the marked chart of a
+curve $C'$. Taking $n$ proportional to $\log m$ with a large enough
+coefficient compensates for the derivatives of the cutoffs at
+scale $1/m$. Blowing up the centers and applying Serre vanishing
+then gives independent prescriptions of all jets of order less
+than $D$ by sections of $L_n^D$ for large $D$.
+The resulting square determinant $a_D$ of Taylor coefficients over a
+number field is nonzero. Its order is $m d_D$, where
+$d_D=\binom{N+D-1}{N}$ and $N=g(g+1)/2$ is the Siegel dimension.
+\mtsrc{\S 4, Proposition 4.1, p.~8}
+\mtsrc{\S 4.1, equation (4.2), pp.~8--9}
+\mtsrc{\S\S 4.3--4.5, Corollary 4.2, pp.~10--11}
+\mtsrc{\S 5.2, pp.~12--13}
+
+\paper Galois conjugation acts on the collection of markings by a
+common level change followed by transport inside the Hecke family.
+Height bounds and a count of the possible marked charts give, at a
+positive fraction of archimedean embeddings, a common polydisc for
+$q\ge cm/(k+1)^C$ conjugate centers. There each section can be
+approximated by a Taylor polynomial of degree of order $q^{1/N}D$.
+With a small fixed constant in the degree, the polynomial has at
+most $q d_D/2$ coefficients. The jet block from the polynomials
+has rank at most $q d_D/2$, including after the local changes of
+parameters and frames. Every nonzero term in the multilinear
+expansion of $a_D$ thus uses at least $q d_D/2$ error rows.
+Their exponential smallness gives a saving in the normalized
+logarithm of $|a_D|_v$ of order $m^{1/N}/(k+1)^C$ on those
+embeddings. Summing over places and taking $D$ to infinity for
+each fixed $m$ gives
+\[
+  0 \le C(k+1+n)-c\,\frac{m^{1/N}}{(k+1)^C}.
+\]
+Since $k$ and $n$ grow at most polylogarithmically in $m$, the
+right-hand side is negative for large $m$. That contradicts the
+product formula for $a_D\ne0$.
+The paper removes the isotropy hypothesis by passing to a power of
+$A$ and enlarging the subgroup by restriction of scalars from a
+totally real field while keeping the Hodge and Galois actions diagonal.
+\mtsrc{\S 3.1, p.~7}
+\mtsrc{\S 5.4, p.~14}
+\mtsrc{\S\S 5.5--5.6, pp.~14--16}
+
+\subsection{The period relation that follows}
+
+\paper For a geometric realization in the setting of the monodromy
+manuscript, put $P=c^{-1}$ for de Rham-to-Betti comparison over $\C$.
+Every polynomial over $\Qbar$ vanishing on $P$ vanishes on the orbit
+$G(\C)P$, where $G$ is the rational descent of connected dyadic
+monodromy. The proof first treats a linear relation $ePv=0$ with $e$
+a Betti row and $v$ an algebraic de Rham vector. It measures the line
+of $Pv$ in the quotient by the common kernel of the translated rows.
+Proposition 7.1 explains how a basis of translated rows can be tested
+using packets in which each row transports back to the original
+evaluation. In Theorem 7.3 the finite index bound from Theorem 6.1
+controls the joint kernel on digit bands. The row images and this
+kernel bound the size of one quotient state because Theorem 5.5
+compares all the rows at the same chosen embedding. If the line
+survived in the quotient, assigning it an arbitrarily high filtration
+index would violate this upper bound. Thus $e(gPv)=0$ for every
+$g\in G(\C)$. Taking one tensor power for each monomial turns
+polynomial relations into linear ones.
+The orbit has dimension $\dim G$ because $P$ is invertible. For
+$H^1(A)$, after Theorem 1.1 and Deligne's upper bound this gives
+\[
+   \trdeg_{\Qbar}\Qbar(P_A)=\dim\MT(A).
+\]
+\monosrc{\S 1.1, pp.~2--3}
+\monosrc{\S 7, setup of Proposition 7.1, p.~38}
+\monosrc{\S 7, Theorem 7.3, pp.~41--42}
+\mtsrc{\S 6.1, p.~16}

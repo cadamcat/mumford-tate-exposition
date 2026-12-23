@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmonofont{FreeMono.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,placeins}
+\usepackage{fancyvrb}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{inkblue}{HTML}{245570}
+\usepackage[colorlinks,allcolors=inkblue]{hyperref}
+\hypersetup{pdftitle={The Mumford--Tate conjecture for abelian varieties},pdfauthor={Yao Xu}}
+\urlstyle{same}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\mtsrc}[1]{\cite[#1]{openai-mt}}
+\newcommand{\monosrc}[1]{\cite[#1]{openai-monodromy}}
+\newcommand{\ATG}[1]{\cite[#1]{openai-atg}}
+\newcommand{\adelicsrc}[1]{\cite[#1]{openai-adelic}}
+
+\newcommand{\claim}[1]{\textcolor{inkblue}{\textsf{\small #1}}\enspace}
+\newcommand{\classical}{\claim{Classical}}
+\newcommand{\paper}{\claim{Paper claim}}
+\newcommand{\checked}{\claim{Proved in Lean (built and axiom-checked)}}
+\newcommand{\interpretation}{\claim{Interpretation}}
+\ExplSyntaxOn
+\DeclareRobustCommand{\code}[1]{
+  \group_begin:
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+  \tl_replace_all:Nnn \l_tmpa_tl {\_} {\_\allowbreak}
+  \texttt{\tl_use:N \l_tmpa_tl}
+  \group_end:
+}
+\ExplSyntaxOff
+\newcommand{\leanquote}[1]{\VerbatimInput[fontsize=\footnotesize,frame=leftline,framesep=3mm]{generated/#1.txt}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\mathbb Q_\ell}
+\newcommand{\Zl}{\mathbb Z_\ell}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\SDel}{\mathbb S}
+\newcommand{\Set}[1]{\left\{#1\right\}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\trdeg}{trdeg}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{The Mumford--Tate conjecture for abelian varieties\\[0.4em]
+  \large The period argument and its Lean formalization}
+\author{Yao Xu}
+\date{Version 1.0, 23 December 2026}
+
+\begin{document}
+\maketitle
+\input{sections/opening}
+\input{sections/background}
+\input{sections/statements}
+\input{sections/overview}
+\FloatBarrier
+\input{sections/key-ideas}
+\input{sections/lean-route}
+\FloatBarrier
+\input{sections/status}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\medskip
+\noindent Prepared with the assistance of AI.
+\end{document}
