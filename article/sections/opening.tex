@@ -1,21 +1,20 @@
 \begin{abstract}
-\paper OpenAI's manuscript asserts the Mumford--Tate conjecture for
+OpenAI's manuscript asserts the Mumford--Tate conjecture for
 abelian varieties over number fields. Its proof descends connected
 dyadic monodromy to the rationals and uses interpolation at Hecke
 points to establish a normality criterion.
 \mtsrc{\S\S 1--1.2, Theorem 1.1, pp.~1--3}
-
-\checked The released Lean bridge proves the proposition
-\code{MumfordTateConjecture} in degree-one cohomology.
-\citep{bridge}
-
-\interpretation The cohomological formulation expresses the manuscript's
-group equality in dual coordinates. \citep{bridge}
+Our released Lean bridge proves the proposition
+\code{MumfordTateConjecture}, which states the conjecture in
+degree-one cohomology, from OpenAI's Lean framework; we built it and
+checked its axioms. \citep{bridge}
+In our reading, the cohomological formulation expresses the
+manuscript's group equality in dual coordinates. \citep{bridge}
 \end{abstract}
 
 \section{Two views of the same abelian variety}
 
-\classical An elliptic curve over the rational numbers has two kinds
+An elliptic curve over the rational numbers has two kinds
 of structure that can be studied together. Over the complex numbers
 it looks like a torus, with two independent directions in which to
 go around it. It also has points of finite order. Their coordinates
@@ -27,7 +26,7 @@ action, coming from the geometry of the torus. These constructions
 work in every dimension for abelian varieties.
 \citep{deligne-hodge,serre-book}
 
-\interpretation The Mumford--Tate conjecture asks whether the
+In our words, the Mumford--Tate conjecture asks whether the
 connected algebraic group measured by the torsion-point actions
 contains every symmetry allowed by the geometry. Comparison
 identifies the spaces on which the two groups act. The equality
@@ -35,8 +34,18 @@ identifies the polynomial equations for the two groups in those
 common coordinates, and with them the tensor invariants detected on both
 sides. \citep{mathdb}
 
-\emph{Classical} marks established background. \emph{Paper claim}
-attributes a result or argument to a manuscript. \emph{Proved in Lean
-(built and axiom-checked)} marks formal results covered by the
-released build and its axiom audit. \emph{Interpretation} marks our
-reading of the sources or comparison between formulations.
+The proof of the conjecture explained here is claimed in OpenAI's
+December 2026 manuscript, which uses three companion manuscripts.
+\mtsrc{\S 1, Theorem 1.1, p.~1}
+We did not referee these preprints. What we built is a Lean statement of the
+conjecture in standard terms, together with a bridge that proves it
+from the realization-system theorem of OpenAI's Lean library. One
+build of the bridge, on one machine, exited with status~$0$, and the
+axiom check of the final theorem printed only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. Lean checks the proof
+of our proposition. That the proposition says what Theorem~1.1 says
+is our own clause-by-clause reading. Sections~\ref{sec:background}
+to~\ref{sec:key-ideas} explain the mathematics as the manuscripts
+present it, Section~\ref{sec:lean} explains the Lean proof, and
+Section~\ref{sec:status} gives the build record and these limits in
+full. \citep{bridge,bridge-audit}

@@ -5,18 +5,23 @@ An exposition of OpenAI's December 2026 proof of the Mumford–Tate conjecture f
 [Read the article (PDF)](https://github.com/cadamcat/mumford-tate-exposition/releases/latest/download/mumford-tate-exposition-article.pdf) · [MathDB problem #332879](https://mathdb.com/p/332879) · [Lean formalization](https://github.com/cadamcat/mumford-tate-lean)
 
 - Author: Yao Xu.
-- Version: v1.0.0.
-- Date: 23 December 2026.
+- Version: v1.2.0.
+- Date: 26 December 2026.
 
-## Status of each part
+## Status
 
-- **Paper claim:** OpenAI's manuscript *The Mumford–Tate conjecture for abelian varieties* (Theorem 1.1) proves the conjecture for every abelian variety over a number field and every prime ℓ. One step uses a theorem of the companion manuscript on monodromy and periods. The manuscripts are preprints; no refereeing report was found.
-- **Lean:** the standard statement `MumfordTateConjecture` is proved in [mumford-tate-lean](https://github.com/cadamcat/mumford-tate-lean) v1.0.0 (commit `8b94b8cc`), by the author of this exposition, from the realization-system theorem of OpenAI's Lean library (commit `0a7d702b`). The recorded build exited with status 0, and the transitive axioms of the theorem and of three framework results are `propext`, `Classical.choice` and `Quot.sound`. The build ran once on one large-memory machine; there has been no independent reproduction. MathDB has not yet verified the formalization.
-- **Not established here:** independent refereeing of the manuscripts, and a machine check that the bridge's identifications match the standard objects beyond the article's clause-by-clause reading (Sections 3.3 and 7).
+OpenAI's manuscript *The Mumford–Tate conjecture for abelian varieties* (Theorem 1.1) claims a proof of the conjecture for every abelian variety over a number field and every prime ℓ; one step uses a theorem of the companion manuscript on monodromy and periods. The manuscripts are preprints, and we found no refereeing report. The standard statement `MumfordTateConjecture` is proved in [mumford-tate-lean](https://github.com/cadamcat/mumford-tate-lean) v1.0.0 (commit `8b94b8cc`), by the author of this exposition, from the realization-system theorem of OpenAI's Lean library (commit `0a7d702b`). The recorded build, run once on one large-memory machine, exited with status 0, and the transitive axioms of the theorem and of three framework results are `propext`, `Classical.choice` and `Quot.sound`. As of 26 December 2026 we know of no independent reproduction, and MathDB's record of 14 December 2026 shows no verification of the formalization. The exposition does not establish independent refereeing of the manuscripts, nor a machine check that the bridge's identifications match the standard objects beyond our clause-by-clause reading (Sections 3.3 and 7).
 
-Every paragraph of the article carries one of four labels: **Classical** (established literature, cited), **Paper claim** (asserted in a cited OpenAI manuscript, with section and page), **Proved in Lean (built and axiom-checked)** (a declaration of the released formalization, with the recorded build and axiom check), and **Interpretation** (our explanation or comparison).
+This exposition is not peer reviewed. Our contribution is the explanation, the comparison of the four formulations, and the Lean statement and bridge it describes. The mathematics of the proof is due to the authors cited. Developed with AI assistance.
 
-This exposition has not been peer reviewed. Our contribution is the explanation, the comparison of the four formulations, and the Lean statement and bridge it describes. The mathematics of the proof is due to the authors cited. Developed with AI assistance.
+## Changes in v1.2.0
+
+- The four paragraph labels and the paragraph explaining them are gone. Each sentence now says whether it reports a manuscript, classical work, our Lean build or our reading; classical background is unmarked.
+- Section 1 states once what is claimed, what we built and checked, and what we did not; Section 7 keeps the full build record.
+- Short explanations in the manuscripts' own words precede the tensor and adelic comparison, the monodromy orbit estimate and the Hecke-point normalizer criterion (Section 5). Section 4 says why the descent comes first.
+- Credits the manuscripts give and v1.0.0 left out: Commelin on products, Jossen on 1-motives, Vasiu and Ullmo–Yafaev on the centers, Zywina on the passage between primes, and Grothendieck and Chudnovsky on the periods of elliptic curves.
+- Status lines carry dates (the build of 14 December 2026, MathDB's record of 14 December 2026); time-relative wording is gone.
+- The text of v1.0.0 stays available in the [v1.0.0 release](https://github.com/cadamcat/mumford-tate-exposition/releases/tag/v1.0.0).
 
 ## Sources
 

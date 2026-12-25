@@ -1,7 +1,7 @@
 \section{Verification and editorial status}
 \label{sec:status}
 
-The released bridge v1.0.0 was built with Lean v4.34.1,
+The released bridge v1.0.0 was built on 14 December 2026 with Lean v4.34.1,
 Mathlib at \code{d13f23b7}, and the OpenAI framework at
 \code{0a7d702b}. The build command below exited with status $0$.\\[3pt]
 \hspace*{1em}\code{lake build Bridge.MumfordTate}\\[3pt]
@@ -35,13 +35,13 @@ at about $167$ GB and $116$ GB, and the release specifies at least
 $192$ GB of RAM for reproduction. The build had three style
 warnings. Lean's kernel checked the declarations during the build.
 
-This exposition uses the recorded run. There has been no independent
-reproduction or external kernel replay for this verification, and
-Lean was not rerun for the exposition.
+This exposition uses the recorded run, and Lean was not rerun for the
+exposition. As of this version (26 December 2026) we know of no
+independent reproduction of the build and no external kernel replay.
 \citep{bridge,bridge-audit}
 
-\interpretation The clause-by-clause reading of the Lean definition
-against Theorem 1.1 found it faithful. Lean checks the proposition in
+We read the Lean definition clause by clause against Theorem 1.1 and
+found it faithful. Lean checks the proposition in
 its own language, including the bridge identifications used to prove
 it. The correspondence between that proposition and the wording of
 the paper is a mathematical reading by the author. A build of this
@@ -53,9 +53,9 @@ from the realization-system theorem to that statement.
 \mtsrc{\S 1, Theorem 1.1, p.~1}
 \citep{bridge,openai-lean}
 
-\interpretation The main manuscript and its three companions are
-presented as preprints. MathDB lists the result as claimed solved
-and unverified. The sources consulted supply no completed
-refereeing report.
+The main manuscript and its three companions are
+presented as preprints. MathDB's record, as retrieved on 14 December
+2026, lists the result as claimed solved and unverified. The sources
+consulted supply no completed refereeing report.
 \mtsrc{References, entries 18--20, p.~20}
 \citep{mathdb,bridge,bridge-audit}

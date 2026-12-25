@@ -3,7 +3,7 @@
 
 \subsection{The homological statement}
 
-\interpretation MathDB problem \#332879 states the conjecture in the convention of
+MathDB problem \#332879 states the conjecture in the convention of
 first homology. Let $K\subset\C$ be a number field with algebraic closure
 $\bar K\subset\C$, and let $A/K$ be an abelian variety of dimension $g$.
 Put $V=H_1(A(\C),\Q)$ and let
@@ -24,7 +24,7 @@ prove, for every such $K$, $A$ and $\ell$,
 \end{equation}
 Here $G_\ell^\circ$ is the algebraic identity component. \citep{mathdb}
 
-\paper Theorem 1.1 uses $F$ for the number field and $W=H_1(A(\C),\Q)$.
+The manuscript's Theorem 1.1 uses $F$ for the number field and $W=H_1(A(\C),\Q)$.
 It defines $G_\ell$ to be the identity component from the outset. For
 every abelian variety $A$ over a number field $F\subset\C$ and every prime
 $\ell$, its assertion is
@@ -36,11 +36,13 @@ This is the connected group formulation including weight scalars.
 
 \subsection{The framework statement}
 
-\checked The framework's realization systems \code{Sys} carry common Betti
+In OpenAI's Lean framework, realization systems \code{Sys} carry common Betti
 coordinates, Hodge, Galois and local comparison data. A system has a
 rationally defined group \code{X.group} realized in complex matrix
 coordinates. For a geometric system over $\Q$, the two core equality
-lemmas, with the surrounding inputs implicit here, are
+lemmas, with the surrounding inputs implicit here, are the following.
+Both are proved in the framework and are covered by our build and its
+axiom check.
 \leanquote{et_group_eq}
 \leanquote{mt_eq}
 The first identifies the whole system group with the Zariski closure of
@@ -53,7 +55,7 @@ number fields. \citep{openai-lean}
 
 \subsection{The standard Lean statement}
 
-\checked The bridge states the equality using the rational singular
+Our bridge states the equality using the rational singular
 cohomology $H^1$ and the rational Tate module. The full definition is
 \leanquote{standard_statement}
 \code{IntermediateField} supplies the embedding in $\C$, \code{NumberField}
@@ -70,7 +72,7 @@ filtration and its conjugate. The definition takes the smallest
 algebraic subgroup defined over $\Q$ containing this image.
 \citep{bridge}
 
-\checked The ideals use two sets of variables, $x_{ij}$ for a matrix
+The ideals use two sets of variables, $x_{ij}$ for a matrix
 and $y_{ij}$ for its inverse. They include $xy=yx=1$ in coordinates.
 The monodromy ideal is defined directly over $\Ql$ by intersecting
 the evaluation kernels at the Galois matrices. The identity-component ideal is the vanishing
@@ -79,11 +81,12 @@ spectrum of the corresponding closed locus over $\Ql$.
 \code{Ideal.map} under coefficient extension gives the ideal of the
 base-changed Mumford--Tate group. \citep{bridge}
 
-\checked The definition has an implicit \code{ArtinKit} parameter.
+The definition has an implicit \code{ArtinKit} parameter.
 This proposition-valued typeclass supplies, among other comparison
 facts, the scalar-extension isomorphism used in
 \code{bettiEtale}. The final theorem supplies the proved instance
-\code{ArtinKit.assembled}, giving a closed proposition.
+\code{ArtinKit.assembled}, giving a closed proposition. Our build
+compiled this theorem and checked its axioms (Section~\ref{sec:status}).
 \leanquote{standard_theorem}
 \citep{openai-lean,bridge}
 
@@ -115,15 +118,15 @@ after coefficient extension & Matrix and inverse variables present $\GL_d$.
 A basis change conjugates both groups. \\
 \bottomrule
 \end{tabularx}
-\caption{\interpretation Correspondence of the statements. MathDB writes
+\caption{Correspondence of the statements, in our reading. MathDB writes
 $G_\ell^\circ$ where the manuscript writes $G_\ell$.
 \citep{mathdb,openai-lean,bridge}}
 \label{tab:correspondence}
 \end{table}
 \FloatBarrier
 
-\interpretation Real inclusion of the Hodge morphism in a $\Q$-group can
-be tested after complexification by faithful scalar extension. Over
+We read the remaining clauses as follows. Real inclusion of the Hodge
+morphism in a $\Q$-group can be tested after complexification by faithful scalar extension. Over
 $\C$ the Deligne torus becomes $\Gm\times\Gm$, so containment can be
 tested on its complex points. The bridge uses $z_1^p z_2^q$
 on a Hodge piece of bidegree $(p,q)$, the inverse parametrization of

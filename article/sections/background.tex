@@ -3,7 +3,7 @@
 
 \subsection{The Hodge structure and its group}
 
-\classical For an abelian variety $A$ of dimension $g$ over a subfield
+For an abelian variety $A$ of dimension $g$ over a subfield
 of $\C$, the complex Lie group $A(\C)$ is a torus $\C^g/\Lambda$,
 with $\Lambda=H_1(A(\C),\Z)$ a lattice of rank $2g$. Write
 $W=\Lambda\otimes_\Z\Q$ and $U=W^\vee$. The complex geometry gives
@@ -21,7 +21,7 @@ parametrization inverts both characters and gives the same torus
 image. The homology $W$ has the dual Hodge structure of weight
 $-1$. \citep{deligne-hodge}
 
-\classical The Mumford--Tate group of $W$ is the smallest algebraic
+The Mumford--Tate group of $W$ is the smallest algebraic
 $\Q$-subgroup of $\GL(W)$ containing the Hodge action after extension
 to $\R$. The torus is connected, giving connectedness of this
 rational subgroup. Polarizability of $W$ gives reductivity.
@@ -36,7 +36,7 @@ Tate lines are exactly the invariants of the Mumford--Tate group.
 
 \subsection{The Galois group of a realization}
 
-\classical Over a number field $K\subset\C$, all the torsion points of
+Over a number field $K\subset\C$, all the torsion points of
 $A$ are algebraic. With a fixed embedding $\bar K\subset\C$, the
 analytic torus identifies
 \[
@@ -55,12 +55,12 @@ whose entries in de Rham-to-Betti coordinates are integrals over
 Betti cycles. \citep{deligne-hodge,serre-book}
 \monosrc{\S 1, p.~1}
 
-\classical The algebraic monodromy group is the Zariski closure of the
+The algebraic monodromy group is the Zariski closure of the
 image of the continuous Galois representation. Thus its defining
 ideal records the polynomial relations satisfied by every image
 matrix. Replacing $K$ by a finite extension gives a subgroup of
-finite index in the Galois image, so the old closure is a finite
-union of cosets of the new one. The two identity components
+finite index in the Galois image, so the closure over $K$ is a finite
+union of cosets of the closure over the extension. The two identity components
 coincide. A finite extension suffices to make the closure connected
 at a fixed prime. The polarization on the Galois side likewise
 gives a similitude group, with cyclotomic multiplier when the
@@ -72,7 +72,7 @@ dimension and Lie algebra of the actual Galois image.
 
 \subsection{What was known and what equality explains}
 
-\classical In 1966 Mumford formulated a question about the trace-zero
+In 1966 Mumford formulated a question about the trace-zero
 part of the Galois Lie algebra and credited Tate. The modern
 formulation compares connected algebraic groups and includes the
 weight scalars. Deligne's absoluteness theorem for Hodge classes of
@@ -91,7 +91,7 @@ monodromy. \citep[p.~347 and \S 4]{mumford-families}
 \citep[\S 5]{faltings}
 \mtsrc{\S 2, equation (2.1), pp.~3--4}
 
-\classical For CM abelian varieties the Mumford--Tate group is a
+For CM abelian varieties the Mumford--Tate group is a
 torus and comparison comes from complex multiplication theory
 as in Pohlmann and Yu. For elliptic curves without CM, Serre's
 open image theorem gives full algebraic monodromy in $\GL_2$.
@@ -100,21 +100,31 @@ the restrictions on monodromy cocharacters to obtain equality
 when the geometric endomorphism ring is $\Z$ and the dimension
 avoids an explicit exceptional set. Larsen--Pink proved that
 equality at one prime implies equality at every prime.
+As the manuscript recalls, Commelin proved the conjecture for a
+product of abelian varieties whenever it holds for the factors.
 The conjecture is known for all abelian varieties of dimension at most three.
 Mumford's examples in dimension four with endomorphism ring $\Z$
 and smaller Mumford--Tate group show why the commutant is insufficient
 in general.
 \citep{pohlmann,yu,serre-elliptic,pink,moonen,mumford-shimura}
 \citep[Theorem 4.3]{larsen-pink}
+\citep[Theorem 10.5]{commelin}
+\mtsrc{\S 1, p.~1}
 
-\paper Theorem 1.1 makes the two tensor-invariant descriptions
+The manuscript's Theorem 1.1 makes the two tensor-invariant descriptions
 agree after scalar extension. On powers of $A$ this identifies the
 space of potential Tate classes with the $\Ql$-span of rational
 Hodge classes under comparison. Algebraicity of those classes
-remains the separate subject of the Hodge and Tate conjectures.
+is the separate subject of the Hodge and Tate conjectures.
 The manuscript also derives integral and adelic consequences using
 Cadoret--Moonen, and extends the equality to finite sums of
 $1$-motives over finitely generated subfields of $\C$.
+For $1$-motives, Jossen had reduced the comparison to the abelian
+case, and the manuscript gives a direct proof of this reduction for
+connected algebraic groups using Deligne's construction in Jossen's
+appendix.
 \mtsrc{\S 6.1, p.~16}
+\mtsrc{\S 1.1, p.~2}
+\citep[Theorem 1 and Appendix A]{jossen}
 \mtsrc{\S 6.3, Corollary 6.1, p.~19}
 \citep{cadoret-moonen}
